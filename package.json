@@ -1,0 +1,45 @@
+{
+  "name": "vbnet-definition",
+  "displayName": "VB.NET Go to Definition",
+  "description": "Navigation VB.NET avec F12 et le clic du milieu, propulsée par Roslyn.",
+  "version": "1.0.0",
+  "publisher": "frede-local",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Fraisdo/vscode-vbnet-definition.git"
+  },
+  "engines": { "vscode": "^1.105.0" },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "extensionKind": ["workspace"],
+  "activationEvents": ["onLanguage:vb", "onLanguage:vbnet", "onLanguage:visualbasic"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Roslyn utilise MSBuild pour évaluer les projets VB.NET."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "vbnetDefinition.reload",
+        "title": "VB.NET Definition : Recharger les projets"
+      }
+    ],
+    "configurationDefaults": {
+      "[vb]": {
+        "editor.mouseMiddleClickAction": "ctrlLeftClick",
+        "editor.scrollOnMiddleClick": false
+      },
+      "[vbnet]": {
+        "editor.mouseMiddleClickAction": "ctrlLeftClick",
+        "editor.scrollOnMiddleClick": false
+      },
+      "[visualbasic]": {
+        "editor.mouseMiddleClickAction": "ctrlLeftClick",
+        "editor.scrollOnMiddleClick": false
+      }
+    }
+  }
+}

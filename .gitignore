@@ -1,0 +1,4 @@
+/backend/
+/server/bin/
+/server/obj/
+*.vsix
