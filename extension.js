@@ -54,7 +54,7 @@ function activate(context) {
         vscode.workspace.onDidChangeWorkspaceFolders(reset),
         vscode.commands.registerCommand('vbnetDefinition.reload', () => {
             reset();
-            output.appendLine('Projets à recharger à la prochaine navigation.');
+            output.appendLine('Projects will reload on the next navigation request.');
         }),
         { dispose: reset }
     );
@@ -111,8 +111,8 @@ function activate(context) {
                     if (!errorShown && !token.isCancellationRequested) {
                         errorShown = true;
                         const choice = await vscode.window.showWarningMessage(
-                            'VB.NET Definition : impossible de charger le moteur de navigation.',
-                            'Voir le journal');
+                            'VB.NET Definition could not load its navigation service.',
+                            'Show Output');
                         if (choice) output.show();
                     }
                 }
@@ -150,7 +150,7 @@ class DefinitionServer {
             windowsHide: true
         });
         this.child.once('error', error => this.dispose(error));
-        this.child.once('close', code => this.dispose(new Error(`Roslyn a quitté (code ${code}). Consulte le journal.`)));
+        this.child.once('close', code => this.dispose(new Error(`Roslyn exited with code ${code}. See the output log.`)));
         this.child.stdin.on('error', error => this.dispose(error));
         this.child.stderr.setEncoding('utf8').on('data', chunk => output.append(chunk));
 
@@ -184,7 +184,7 @@ class DefinitionServer {
                 if (!this.closed) this.child.stdin.write(JSON.stringify({ cancel: id }) + '\n');
             });
             const timeout = setTimeout(() => {
-                this.dispose(new Error('Le chargement Roslyn a dépassé 90 secondes.'));
+                this.dispose(new Error('Roslyn took more than 90 seconds to respond.'));
             }, 90_000);
             this.pending.set(id, finish);
             this.child.stdin.write(JSON.stringify({ id, ...request }) + '\n');

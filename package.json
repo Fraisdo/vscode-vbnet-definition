@@ -1,8 +1,8 @@
 {
   "name": "vbnet-definition",
   "displayName": "VB.NET Go to Definition",
-  "description": "Navigation VB.NET avec F12 et le clic du milieu, propulsée par Roslyn.",
-  "version": "1.0.0",
+  "description": "Go to Definition for VB.NET in VS Code with F12 and middle-click, powered by Roslyn.",
+  "version": "1.0.1",
   "publisher": "frede-local",
   "repository": {
     "type": "git",
@@ -16,7 +16,7 @@
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": false,
-      "description": "Roslyn utilise MSBuild pour évaluer les projets VB.NET."
+      "description": "Roslyn uses MSBuild to evaluate VB.NET projects."
     },
     "virtualWorkspaces": false
   },
@@ -24,7 +24,8 @@
     "commands": [
       {
         "command": "vbnetDefinition.reload",
-        "title": "VB.NET Definition : Recharger les projets"
+        "category": "VB.NET Definition",
+        "title": "Reload Projects"
       }
     ],
     "configurationDefaults": {

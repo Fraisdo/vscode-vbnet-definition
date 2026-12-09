@@ -1,47 +1,47 @@
 # VB.NET Go to Definition
 
-Extension VS Code pour aller à la définition d’un symbole VB.NET avec **F12** ou un **clic de la molette**.
+A VS Code extension that jumps to the definition of a VB.NET symbol with **F12** or a **middle click**.
 
 ## Installation
 
-Il faut **VS Code Desktop 1.105 ou plus récent** et le **SDK .NET 10** accessible via `dotnet`. Tu peux vérifier sa présence avec `dotnet --list-sdks`.
+You need **VS Code Desktop 1.105 or later** and the **.NET 10 SDK** available on your PATH. Run `dotnet --list-sdks` to check your installed SDKs.
 
-1. Télécharge `vbnet-definition-1.0.0.vsix` depuis la [dernière version GitHub](https://github.com/Fraisdo/vscode-vbnet-definition/releases/latest).
-2. Dans VS Code, ouvre la vue **Extensions** avec `Ctrl+Maj+X`. Dans le menu **…**, choisis **Installer à partir de VSIX…**, puis sélectionne le fichier téléchargé.
-3. Ouvre le dossier de ton projet `.vbproj` dans un espace de travail approuvé et affiche un fichier `.vb`.
+1. Download the VSIX from the [latest GitHub release](https://github.com/Fraisdo/vscode-vbnet-definition/releases/latest).
+2. In VS Code, open the **Extensions** view. From the **…** menu, select **Install from VSIX…** and choose the downloaded file.
+3. Open the folder containing your `.vbproj` in a trusted workspace, then open a `.vb` file.
 
-Tu peux aussi installer le fichier depuis un terminal, dans le dossier où tu l’as téléchargé.
+You can also install the VSIX from a terminal in your downloads folder. Use the filename of the version you downloaded.
 
 ```powershell
-code --install-extension ./vbnet-definition-1.0.0.vsix
+code --install-extension ./vbnet-definition-1.0.1.vsix
 ```
 
-## Utilisation
+## Usage
 
-| Action | Geste |
+| Action | How to use it |
 | --- | --- |
-| Aller à la définition | Place le curseur sur le symbole et appuie sur **F12**. |
-| Aller à la définition à la souris | Clique sur le symbole avec la **molette**. |
+| Go to Definition with the keyboard | Place the cursor on the symbol and press **F12**. |
+| Go to Definition with the mouse | **Middle-click** the symbol. |
 
-L’extension complète le mode Visual Basic intégré à VS Code et fonctionne aussi avec **VB.NET Grammars and Snippets**.
+The extension works with VS Code’s built-in Visual Basic language mode and with **VB.NET Grammars and Snippets**.
 
-## Fonctionnalités
+## Features
 
-- Navigation vers les déclarations de variables, types, propriétés et méthodes, dans le même fichier ou dans un autre fichier du projet.
-- Résolution des surcharges, des espaces de noms et des références entre projets avec Roslyn et MSBuild. Une référence vers un projet C# peut ouvrir sa déclaration C#.
-- Prise en compte du texte non enregistré dans les fichiers ouverts.
-- Navigation à l’intérieur d’un fichier `.vb` isolé, même sans `.vbproj`.
+- Jump to variable, type, property, and method declarations in the same file or elsewhere in the project.
+- Resolve overloads, namespaces, and project references through Roslyn and MSBuild, including navigation from VB.NET to C# source in a referenced project.
+- Resolve definitions using unsaved changes in open files.
+- Navigate within a standalone `.vb` file without a `.vbproj`.
 
-La navigation cible les déclarations dont le code source est disponible. Elle ne décompile pas les bibliothèques binaires.
+Navigation requires the declaration’s source file. Decompiled views of compiled libraries are outside the extension’s scope.
 
-## Dépannage
+## Troubleshooting
 
-- **Le clic de la molette défile ou a une autre action.** Vérifie que le bloc `[vb]` ou `[vbnet]` de tes paramètres VS Code utilise `"editor.mouseMiddleClickAction": "ctrlLeftClick"` et `"editor.scrollOnMiddleClick": false`.
-- **Une définition du projet reste introuvable.** Vérifie que le dossier du `.vbproj` est ouvert et consulte le canal **VB.NET Definition** dans le panneau **Sortie**. Si MSBuild signale des dépendances manquantes, restaure-les avec `dotnet restore` depuis le dossier du projet. Dans la palette de commandes, exécute ensuite **VB.NET Definition : Recharger les projets**.
+- **Middle-click scrolls or triggers another action.** In your VS Code settings, check that the `[vb]` or `[vbnet]` block uses `"editor.mouseMiddleClickAction": "ctrlLeftClick"` and `"editor.scrollOnMiddleClick": false`.
+- **A project definition is missing.** Check that the folder containing the `.vbproj` is open and look at the **VB.NET Definition** channel in the **Output** panel. If MSBuild reports missing dependencies, run `dotnet restore` from the project folder. Then run **VB.NET Definition: Reload Projects** from the Command Palette.
 
-## Construire le VSIX
+## Build the VSIX
 
-Avec le SDK .NET 10 et Node.js installés, exécute ces commandes à la racine du dépôt.
+With the .NET 10 SDK and Node.js installed, run these commands from the repository root.
 
 ```powershell
 dotnet publish server/VbDefinition.csproj -c Release -o backend

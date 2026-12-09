@@ -159,7 +159,7 @@ internal sealed class ProjectIndex : IDisposable
             Console.Error.WriteLine($"MSBuild [{path}] {args.Diagnostic.Kind}: {args.Diagnostic.Message}"));
         try
         {
-            Console.Error.WriteLine($"Chargement de {path}");
+            Console.Error.WriteLine($"Loading {path}");
             await workspace.OpenProjectAsync(path, cancellationToken: cancellation);
             return workspace;
         }
@@ -183,7 +183,7 @@ internal sealed class ProjectIndex : IDisposable
             .Split(Path.PathSeparator)
             .Where(path => Path.GetDirectoryName(path) == runtime)
             .Select(path => MetadataReference.CreateFromFile(path));
-        return looseFiles.AddProject("Fichier VB.NET", LanguageNames.VisualBasic)
+        return looseFiles.AddProject("Standalone VB.NET file", LanguageNames.VisualBasic)
             .WithCompilationOptions(new Microsoft.CodeAnalysis.VisualBasic.VisualBasicCompilationOptions(
                 OutputKind.DynamicallyLinkedLibrary))
             .AddMetadataReferences(references);
